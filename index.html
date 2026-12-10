@@ -100,20 +100,50 @@
     .link .sub { color: var(--muted); font-size: 0.8rem; }
     .link .arrow { opacity: .5; font-size: 1.2rem; }
 
-    .link.destaque {
-      border: 2px solid #facc15;
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(250, 204, 21, 0.05));
-      animation: pulse 2.5s infinite;
+    /* Cores dos botões (campo "cor" no CONFIG) */
+    .cor-amarelo   { --c: #facc15; --rgb: 250, 204, 21; --badge-txt: #111; }
+    .cor-roxo      { --c: #a855f7; --rgb: 168, 85, 247; }
+    .cor-azul      { --c: #5865F2; --rgb: 88, 101, 242; }
+    .cor-vermelho  { --c: #ff0000; --rgb: 255, 0, 0; }
+    .cor-instagram { --c: #E1306C; --rgb: 225, 48, 108; }
+
+    .link[class*="cor-"] {
+      --brand: var(--c);
+      border: 2px solid var(--c);
+      background: linear-gradient(135deg, rgba(var(--rgb), 0.24), rgba(var(--rgb), 0.06));
     }
+    .link[class*="cor-"]:hover { background: linear-gradient(135deg, rgba(var(--rgb), 0.34), rgba(var(--rgb), 0.1)); }
+    .link.destaque { animation: pulse 2.5s infinite; }
+
+    /* Instagram: borda e ícone com o degradê da marca */
+    .link.cor-instagram {
+      border-color: transparent;
+      background:
+        linear-gradient(135deg, rgba(225, 48, 108, 0.24), rgba(150, 47, 191, 0.1)) padding-box,
+        linear-gradient(#140003, #140003) padding-box,
+        linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5) border-box;
+    }
+    .link.cor-instagram:hover {
+      background:
+        linear-gradient(135deg, rgba(225, 48, 108, 0.34), rgba(150, 47, 191, 0.16)) padding-box,
+        linear-gradient(#140003, #140003) padding-box,
+        linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5) border-box;
+    }
+    .link.cor-instagram .icon { background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5); }
+
+    /* Discord: azul e branco */
+    .link.cor-azul .icon { background: #fff; }
+    .link.cor-azul .icon svg { fill: #5865F2; }
+
     .badge {
       position: absolute; top: -10px; right: 14px;
-      background: #facc15; color: #111;
+      background: var(--c, #facc15); color: var(--badge-txt, #fff);
       font-size: 0.7rem; font-weight: 700;
       padding: 2px 10px; border-radius: 999px;
     }
     @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.4); }
-      50% { box-shadow: 0 0 0 8px rgba(250, 204, 21, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(var(--rgb), 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(var(--rgb), 0); }
     }
 
     .share {
@@ -161,17 +191,19 @@
         { icone: "youtube",   link: "https://www.youtube.com/@DestrichandoGames" },
         { icone: "instagram", link: "https://www.instagram.com/destrinchandogame/" },
         { icone: "whatsapp",  link: "https://whatsapp.com/channel/0029Vb9asdoDDmFPdzoNk62V" },
-        { icone: "discord",   link: "https://discord.gg/VVdTvntqz" },
+        { icone: "discord",   link: "https://discord.gg/w6tSEaAkyR" },
       ],
 
-      // Botões grandes. "destaque: true" deixa o botão brilhando em amarelo
+      // Botões grandes.
+      // tema: "amarelo", "roxo", "azul", "vermelho" ou "instagram" (cor do botão)
+      // destaque: true  → o botão fica pulsando
+      // imagem: usa uma foto/logo no lugar do ícone
       links: [
-        // "imagem" usa uma foto/logo no lugar do ícone
-        { imagem: "img/sua-oferta.webp", titulo: "Sua Oferta 🛒", sub: "Canal de ofertas no WhatsApp: promoções e cupons todo dia", link: "https://whatsapp.com/channel/0029Vb9asdoDDmFPdzoNk62V", destaque: true, selo: "🔥 GRÁTIS" },
-        { icone: "tiktok",    titulo: "TikTok",             sub: "@destrinchandogame",          link: "https://www.tiktok.com/@destrinchandogame" },
-        { icone: "youtube",   titulo: "Canal no YouTube",   sub: "@DestrichandoGames",          link: "https://www.youtube.com/@DestrichandoGames" },
-        { icone: "instagram", titulo: "Instagram",          sub: "@destrinchandogame",          link: "https://www.instagram.com/destrinchandogame/" },
-        { icone: "discord",   titulo: "Servidor no Discord", sub: "Entre na comunidade",       link: "https://discord.gg/VVdTvntqz" },
+        { imagem: "img/sua-oferta.webp", titulo: "Sua Oferta 🛒", sub: "Canal de ofertas no WhatsApp: promoções e cupons todo dia", link: "https://whatsapp.com/channel/0029Vb9asdoDDmFPdzoNk62V", tema: "amarelo", destaque: true, selo: "🔥 GRÁTIS" },
+        { icone: "tiktok",    titulo: "TikTok",              sub: "@destrinchandogame",            link: "https://www.tiktok.com/@destrinchandogame", tema: "roxo", destaque: true },
+        { icone: "youtube",   titulo: "Canal no YouTube",    sub: "@DestrichandoGames",            link: "https://www.youtube.com/@DestrichandoGames", tema: "vermelho" },
+        { icone: "instagram", titulo: "Instagram",           sub: "@destrinchandogame",            link: "https://www.instagram.com/destrinchandogame/", tema: "instagram" },
+        { icone: "discord",   titulo: "Servidor no Discord", sub: "Otimizações, tutoriais e links", link: "https://discord.gg/w6tSEaAkyR", tema: "azul" },
         // Para contato de parcerias (emoji no lugar de ícone de marca):
         // { emoji: "💼", cor: "#64748b", titulo: "Parcerias / Contato", sub: "seuemail@gmail.com", link: "mailto:seuemail@gmail.com" },
       ],
@@ -205,8 +237,8 @@
          style="--brand:${CORES[r.icone] || "#ff1f2d"}">${svg(r.icone)}</a>`).join("");
 
     document.getElementById("links").innerHTML = CONFIG.links.map(l => `
-      <a class="link ${l.destaque ? "destaque" : ""}" href="${esc(l.link)}" target="_blank" rel="noopener"
-         style="--brand:${esc(l.cor || CORES[l.icone] || "#ff1f2d")}">
+      <a class="link ${l.destaque ? "destaque" : ""} ${l.tema ? "cor-" + esc(l.tema) : ""}" href="${esc(l.link)}" target="_blank" rel="noopener"
+         ${l.tema ? "" : `style="--brand:${esc(l.cor || CORES[l.icone] || "#ff1f2d")}"`}>
         ${l.selo ? `<span class="badge">${esc(l.selo)}</span>` : ""}
         <span class="icon ${l.imagem ? "foto" : ""}">${
           l.imagem ? `<img src="${esc(l.imagem)}" alt="" loading="lazy">`
