@@ -135,6 +135,10 @@
     .link.cor-azul .icon { background: #fff; }
     .link.cor-azul .icon svg { fill: #5865F2; }
 
+    /* TikTok: ícone oficial, fundo preto com o símbolo em azul, vermelho e branco */
+    .link .icon.tiktok-oficial { background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15); }
+    .link .icon.tiktok-oficial svg { width: 24px; height: 24px; overflow: visible; }
+
     .badge {
       position: absolute; top: -10px; right: 14px;
       background: var(--c, #facc15); color: var(--badge-txt, #fff);
@@ -220,6 +224,11 @@
 
     const svg = (nome) => ICONS[nome]
       ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[nome]}"/></svg>` : "";
+    // Símbolo do TikTok com as sombras azul e vermelha, igual ao app
+    const tiktokOficial = () => `<svg viewBox="0 0 24 24" aria-hidden="true">
+      <path transform="translate(-0.8 -0.8)" style="fill:#25F4EE" d="${ICONS.tiktok}"/>
+      <path transform="translate(0.8 0.8)" style="fill:#FE2C55" d="${ICONS.tiktok}"/>
+      <path style="fill:#fff" d="${ICONS.tiktok}"/></svg>`;
     const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
     document.title = `${CONFIG.nome} | Links`;
@@ -240,9 +249,10 @@
       <a class="link ${l.destaque ? "destaque" : ""} ${l.tema ? "cor-" + esc(l.tema) : ""}" href="${esc(l.link)}" target="_blank" rel="noopener"
          ${l.tema ? "" : `style="--brand:${esc(l.cor || CORES[l.icone] || "#ff1f2d")}"`}>
         ${l.selo ? `<span class="badge">${esc(l.selo)}</span>` : ""}
-        <span class="icon ${l.imagem ? "foto" : ""}">${
+        <span class="icon ${l.imagem ? "foto" : ""} ${l.icone === "tiktok" ? "tiktok-oficial" : ""}">${
           l.imagem ? `<img src="${esc(l.imagem)}" alt="" loading="lazy">`
-          : l.emoji ? `<span>${esc(l.emoji)}</span>` : svg(l.icone)}</span>
+          : l.emoji ? `<span>${esc(l.emoji)}</span>`
+          : l.icone === "tiktok" ? tiktokOficial() : svg(l.icone)}</span>
         <span class="txt">
           <span class="title">${esc(l.titulo)}</span><br>
           <span class="sub">${esc(l.sub)}</span>
